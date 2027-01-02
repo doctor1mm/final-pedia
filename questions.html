@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PEDA 510 Question Bank</title>
+<style>
+:root{--bg:#f8f6f1;--card:#fff;--ink:#26333a;--mut:#6b777c;--line:#ddd7cb;--teal:#2f7f78;--tsoft:#e5f1ef;--ok:#2e7d4f;--okbg:#e4f3e9;--no:#c2413b;--nobg:#fdecea;--warn:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#171b1e;--card:#21272b;--ink:#e6e3dc;--mut:#9aa5a9;--line:#3c454a;--teal:#6fc3ba;--tsoft:#223b39;--ok:#7fd3a0;--okbg:#1f3a2b;--no:#ff8f86;--nobg:#43262a;--warn:#43391f}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:auto;padding:16px 14px 110px}
+h1{font-size:1.35rem;margin:4px 0}.sub{color:var(--mut);margin:0 0 12px;font-size:.9rem}
+select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+button{cursor:pointer}button:disabled{cursor:default;opacity:1}
+select{width:100%;margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chips button{border-radius:99px;padding:6px 13px;font-size:.9rem}
+.chips button.on{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;direction:ltr;text-align:left}
+.meta{color:var(--mut);font-size:.82rem}.stem{font-size:1.08rem;font-weight:600;margin:10px 0 14px}
+.card img{max-width:100%;border-radius:10px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+.ex{font-size:.86rem;color:var(--mut);margin:-2px 8px 10px}.ex.good{color:var(--ok)}
+.box{background:var(--tsoft);border-radius:12px;padding:10px 14px;margin-top:14px}.box ul{margin:4px 0;padding-left:18px}
+.warn{background:var(--warn);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.9rem}
+.ab,details{color:var(--mut);font-size:.82rem;margin-top:10px}.orig{white-space:pre-line}
+.nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;align-items:center}
+.nav button{min-width:96px}.nav span{color:var(--mut);font-size:.9rem;min-width:80px;text-align:center;direction:ltr}
+mark{background:var(--warn);color:inherit}
+</style></head><body>
+<main>
+<h1>بنك أسئلة PEDA 510 (Pediatrics)</h1>
+<p class="sub" id="stats"></p>
+<select id="lec" aria-label="المحاضرة"></select>
+<select id="sec" aria-label="القسم"></select>
+<div class="chips" id="type"></div>
+<div class="chips"><button id="hs"></button><button id="hd"></button></div>
+<div class="chips"><button id="wrong">أخطائي فقط</button><button id="reset">مسح إجاباتي</button></div>
+<div id="q"></div>
+</main>
+<div class="nav"><button id="prev">السابق</button><span id="pos"></span><button id="next">التالي</button></div>
+<script src="data/topics.js"></script>
+<script>var L={};function LECTURE(o){L[o.id]=o}</script>
+<script src="data/lectures.js"></script><script src="data/ab.js"></script><script src="data/smle.js"></script><script src="data/smleen.js"></script><script src="data/past.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function fmt(s){return esc(s).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+var ALL=[],NAMES={};
+TOPICS.forEach(function(g){g[1].forEach(function(t){var id=t[0];NAMES[id]=t[1];if(!L[id])return;
+ var P=(window.PAST||{})[id]||{},S=(window.SMLE||{})[id]||{},E=window.QEN||{},k=0,dp={},ds={};
+ (function w(n,root){var key=root?'':n.t;
+  var past=(n.q||[]).map(function(q){var e=E[id+'|'+(k++)]||{};return{original:q.original,expected:q.expected,options:q.options,ex:e.ex,hy:e.hy,warn:e.warn,seq:q.seq}});
+  if(!dp[n.t]){past=past.concat(P[n.t]||[]);dp[n.t]=1}
+  past.forEach(function(q,i){ALL.push({l:id,s:n.t,type:q.seq==2?'both':q.seq?'seq':'past',id:id+'|'+n.t+'|p|'+q.expected,q:q})});
+  if(S[key]&&!ds[key]){ds[key]=1;S[key].forEach(function(q){ALL.push({l:id,s:n.t,type:'smle',id:'s|'+q.i,q:q})})}
+  (n.kids||[]).forEach(function(c){w(c)})})(L[id].root,true)})});
+(function(){function N(t){return t.toLowerCase().replace(/\([^)]*\)/g,'').replace(/[^a-z0-9<>≥≤]+/g,' ').trim()}
+ var keep={};function k(x){return x.type=='smle'&&x.q.a!=null?x.l+'|'+x.s+'|'+N(x.q.o[x.q.a]):null}
+ ALL.forEach(function(x){var key=k(x);if(key&&(!keep[key]||x.q.img&&!keep[key].q.img))keep[key]=x});
+ ALL=ALL.filter(function(x){var key=k(x);return !key||keep[key]===x||!!x.q.img})})();
+var TYPES=[['all','الكل'],['past','⚡️ سنوات سابقة'],['seq','🦌 محوّلة من SEQ'],['smle','SMLE']];
+var KEY='peda-qbank',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+st.a=st.a||{};st.l=st.l||'all';st.t=st.t||'all';
+var sec='all',wrong=false,list=[],at=0,order={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function shown(x){return !(st.hs&&x.type=='smle')&&!(st.hd&&(x.type=='seq'||x.type=='both'))}
+function typeOk(x){if(!shown(x))return false;return st.t=='all'||x.type==st.t||(x.type=='both'&&st.t=='seq')}
+function inLec(x){return st.l=='all'||x.l==st.l}
+function fillLec(){var s=$('lec');s.add(new Option('كل المحاضرات ('+ALL.length+')','all'));TOPICS.forEach(function(g){var o=el('optgroup');o.label=g[0];g[1].forEach(function(t){var n=ALL.filter(function(x){return x.l==t[0]}).length;if(n)o.appendChild(new Option(t[1]+' ('+n+')',t[0]))});if(o.children.length)s.appendChild(o)});s.value=st.l;if(s.value!=st.l){st.l='all';s.value='all'}}
+function fillSec(){var s=$('sec');s.innerHTML='';s.hidden=st.l=='all';s.add(new Option('كل الأقسام','all'));var seen={};ALL.filter(inLec).forEach(function(x){if(!seen[x.s]){seen[x.s]=1;s.add(new Option(x.s.replace(/\*\*|==/g,''),x.s))}});s.value=sec}
+function build(){list=ALL.filter(function(x){return inLec(x)&&typeOk(x)&&(sec=='all'||x.s==sec)&&(!wrong||st.a[x.id]&&!st.a[x.id].ok)});at=0;
+ if(!wrong){var f=list.findIndex(function(x){return !st.a[x.id]});if(f>0)at=f}
+ $('hs').classList.toggle('on',!!st.hs);$('hd').classList.toggle('on',!!st.hd);$('hs').textContent=st.hs?'SMLE مخفية':'إخفاء SMLE';$('hd').textContent=st.hd?'🦌 مخفية':'إخفاء 🦌';
+ [].forEach.call($('type').children,function(b){b.classList.toggle('on',b.dataset.k==st.t)});$('wrong').classList.toggle('on',wrong);show()}
+function stats(){var d=0,r=0,v=ALL.filter(function(x){return inLec(x)&&shown(x)});v.forEach(function(x){var a=st.a[x.id];if(a){d++;if(a.ok)r++}});$('stats').textContent='أجبت '+d+' من '+v.length+' · صحيح '+r}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function show(){var box=$('q');box.innerHTML='';stats();$('pos').textContent=list.length?(at+1)+' / '+list.length:'0';$('prev').disabled=at<=0;$('next').disabled=at>=list.length-1;
+ if(!list.length){box.appendChild(el('div','card',wrong?'No wrong answers here.':'No questions of this type here.'));return}
+ var x=list[at],q=x.q,sm=x.type=='smle',c=el('div','card'),saved=st.a[x.id];
+ c.appendChild(el('div','meta',esc(NAMES[x.l])+' · '+fmt(x.s)+' · '+({past:'⚡️',seq:'🦌',both:'⚡️🦌',smle:'SMLE'})[x.type]));
+ var stem=el('div','stem');stem.textContent=sm?q.s:q.expected;c.appendChild(stem);
+ if(q.img){var im=el('img');im.src=q.img;im.alt='Question picture';c.appendChild(im)}
+ var en=sm?((window.SMLEEN||{})[q.i]||{}):{},opts;
+ if(sm)opts=(q.o||[]).map(function(t,i){return{t:t,i:i,ok:i===q.a,x:(en.o||[])[i]}});
+ else{opts=q.options.map(function(t,i){return{t:t,i:i,ok:i==0,x:(q.ex||[])[i]}});
+  if(!order[x.id])order[x.id]=shuffle(opts.map(function(o){return o.i}));opts=order[x.id].map(function(i){return opts[i]})}
+ var after=el('div');after.hidden=true;
+ var hy=(sm?en.h:q.hy)||[];if(hy.length)after.appendChild(el('div','box','<b>⚡️ High yield</b><ul>'+hy.map(function(h){return '<li>'+fmt(h)+'</li>'}).join('')+'</ul>'));
+ if(q.warn){var w=el('div','warn');w.textContent='⚠️ '+q.warn;after.appendChild(w)}
+ if(!sm&&q.original){var d=el('details',null,'<summary>Original recall</summary>'),o=el('div','orig');o.textContent=q.original;d.appendChild(o);after.appendChild(d)}
+ var btns=[];
+ function reveal(pick){btns.forEach(function(p){p.b.disabled=true;if(p.o.ok)p.b.classList.add('ok');if(p.o.i===pick&&!p.o.ok&&(!sm||q.a!=null))p.b.classList.add('no');if(p.o.x){var e=el('div','ex'+(p.o.ok?' good':''));e.textContent=(p.o.ok?'✓ ':'')+p.o.x;p.b.after(e)}});after.hidden=false}
+ opts.forEach(function(o,n){var b=el('button','opt','ABCDEFGHIJ'[n]+'. '+esc(o.t));btns.push({b:b,o:o});c.appendChild(b);
+  b.onclick=function(){if(!sm||q.a!=null){st.a[x.id]={p:o.i,ok:o.ok};save();stats()}reveal(o.i)}});
+ if(!opts.length){var sh=el('button','opt','Show answer');sh.onclick=function(){after.hidden=false};c.appendChild(sh)}
+ if(window.smleKey)c.appendChild(el('div','',smleKey((sm?[q.s].concat(q.o,[q.n||'']):[q.expected].concat(q.options)).join(' ; '))));
+ c.appendChild(after);box.appendChild(c);if(saved)reveal(saved.p)}
+function go(d){var n=at+d;if(n<0||n>=list.length)return;at=n;show();$('q').scrollIntoView({block:'start'})}
+TYPES.forEach(function(t){var b=el('button',null,t[1]);b.dataset.k=t[0];b.onclick=function(){st.t=t[0];save();build()};$('type').appendChild(b)});
+$('lec').onchange=function(){st.l=this.value;sec='all';save();fillSec();build()};
+$('sec').onchange=function(){sec=this.value;build()};
+function hide(k,types){st[k]=!st[k];if(st[k]&&types.indexOf(st.t)>=0)st.t='all';save();build()}
+$('hs').onclick=function(){hide('hs',['smle'])};$('hd').onclick=function(){hide('hd',['seq'])};
+$('wrong').onclick=function(){wrong=!wrong;build()};
+var arm;$('reset').onclick=function(){var b=this;if(!arm){b.textContent='اضغط مرة ثانية للمسح';arm=setTimeout(function(){arm=0;b.textContent='مسح إجاباتي'},3000);return}clearTimeout(arm);arm=0;b.textContent='مسح إجاباتي';st.a={};save();build()};
+$('prev').onclick=function(){go(-1)};$('next').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){if(e.target.tagName=='SELECT')return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+fillLec();fillSec();build();
+</script></body></html>
